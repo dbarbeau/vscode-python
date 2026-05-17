@@ -54,6 +54,7 @@
     "python.languageServer.description": "Defines type of the language server.",
     "python.languageServer.defaultDescription": "Automatically select a language server: Pylance if installed and available, otherwise fallback to Jedi.",
     "python.languageServer.jediDescription": "Use Jedi behind the Language Server Protocol (LSP) as a language server.",
+    "python.languageServer.zubanDescription": "Use the Zuban language server.",
     "python.languageServer.pylanceDescription": "Use Pylance as a language server.",
     "python.languageServer.noneDescription": "Disable language server capabilities.",
     "python.interpreter.infoVisibility.description": "Controls when to display information of selected interpreter in the status bar.",

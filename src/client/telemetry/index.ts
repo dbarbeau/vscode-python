@@ -1951,6 +1951,50 @@ export interface IEventNamePropertyMapping {
      */
     [EventName.JEDI_LANGUAGE_SERVER_REQUEST]: unknown;
     /**
+     * Telemetry event sent when Zuban Language Server is started for workspace (workspace folder in case of multi-root)
+     */
+    /* __GDPR__
+       "jedi_language_server.enabled" : {
+          "lsversion" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "owner": "karthiknadig" }
+       }
+     */
+    [EventName.ZUBAN_LANGUAGE_SERVER_ENABLED]: {
+        lsVersion?: string;
+    };
+    /**
+     * Telemetry event sent when Zuban Language Server server is ready to receive messages
+     */
+    /* __GDPR__
+       "jedi_language_server.ready" : {
+          "lsversion" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "owner": "karthiknadig" }
+       }
+     */
+    [EventName.ZUBAN_LANGUAGE_SERVER_READY]: {
+        lsVersion?: string;
+    };
+    /**
+     * Telemetry event sent when starting Node.js server
+     */
+    /* __GDPR__
+       "jedi_language_server.startup" : {
+          "lsversion" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "owner": "karthiknadig" }
+       }
+     */
+    [EventName.ZUBAN_LANGUAGE_SERVER_STARTUP]: {
+        lsVersion?: string;
+    };
+    /**
+     * Telemetry sent when the client makes a request to the Node.js server
+     *
+     * This event also has a measure, "resultLength", which records the number of completions provided.
+     */
+    /* __GDPR__
+       "jedi_language_server.request" : {
+           "method": {"classification": "SystemMetaData", "purpose": "FeatureInsight", "owner": "karthiknadig"}
+       }
+     */
+    [EventName.ZUBAN_LANGUAGE_SERVER_REQUEST]: unknown;
+    /**
      * When user clicks a button in the python extension survey prompt, this telemetry event is sent with details
      */
     /* __GDPR__

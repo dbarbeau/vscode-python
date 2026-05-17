@@ -39,6 +39,7 @@ export interface IExtensionActivationService {
 export enum LanguageServerType {
     Jedi = 'Jedi',
     JediLSP = 'JediLSP',
+    ZubanLS = 'Zuban',
     Microsoft = 'Microsoft',
     Node = 'Pylance',
     None = 'None',

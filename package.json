@@ -524,12 +524,14 @@
                     "enum": [
                         "Default",
                         "Jedi",
+                        "Zuban",
                         "Pylance",
                         "None"
                     ],
                     "enumDescriptions": [
                         "%python.languageServer.defaultDescription%",
                         "%python.languageServer.jediDescription%",
+                        "%python.languageServer.zubanDescription%",
                         "%python.languageServer.pylanceDescription%",
                         "%python.languageServer.noneDescription%"
                     ],

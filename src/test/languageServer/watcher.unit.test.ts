@@ -27,6 +27,8 @@ import { ILanguageServerExtensionManager } from '../../client/languageServer/typ
 import { LanguageServerWatcher } from '../../client/languageServer/watcher';
 import * as Logging from '../../client/logging';
 import { PythonEnvironment } from '../../client/pythonEnvironments/info';
+import { ZubanLSExtensionManager } from '../../client/languageServer/zubanLSExtensionManager';
+import { ZubanLanguageServerManager } from '../../client/activation/zuban/manager';
 
 suite('Language server watcher', () => {
     let watcher: LanguageServerWatcher;
@@ -678,6 +680,12 @@ suite('Language server watcher', () => {
             multiLS: false,
             extensionLSCls: PylanceLSExtensionManager,
             lsManagerCls: NodeLanguageServerManager,
+        },
+        {
+            languageServer: LanguageServerType.ZubanLS,
+            multiLS: true,
+            extensionLSCls: ZubanLSExtensionManager,
+            lsManagerCls: ZubanLanguageServerManager,
         },
         {
             languageServer: LanguageServerType.None,

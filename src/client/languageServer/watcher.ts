@@ -30,6 +30,7 @@ import { ILanguageServerExtensionManager, ILanguageServerWatcher } from './types
 import { sendTelemetryEvent } from '../telemetry';
 import { EventName } from '../telemetry/constants';
 import { StopWatch } from '../common/utils/stopWatch';
+import { ZubanLSExtensionManager } from './zubanLSExtensionManager';
 
 @injectable()
 /**
@@ -259,6 +260,19 @@ export class LanguageServerWatcher implements IExtensionActivationService, ILang
                     this.applicationShell,
                 );
                 break;
+            case LanguageServerType.ZubanLS:
+                lsManager = new ZubanLSExtensionManager(
+                    this.serviceContainer,
+                    this.lsOutputChannel,
+                    this.experimentService,
+                    this.workspaceService,
+                    this.configurationService,
+                    this.interpreterPathService,
+                    this.interpreterService,
+                    this.environmentService,
+                    this.commandManager,
+                );
+                break;
             case LanguageServerType.None:
             default:
                 lsManager = new NoneLSExtensionManager();
@@ -351,7 +365,11 @@ export class LanguageServerWatcher implements IExtensionActivationService, ILang
     private async onDidChangeWorkspaceFolders(event: WorkspaceFoldersChangeEvent): Promise<void> {
         // Since Jedi is the only language server type where we instantiate multiple language servers,
         // Make sure to dispose of them only in that scenario.
-        if (event.removed.length && this.languageServerType === LanguageServerType.Jedi) {
+        if (
+            event.removed.length &&
+            (this.languageServerType === LanguageServerType.Jedi ||
+                this.languageServerType === LanguageServerType.ZubanLS)
+        ) {
             for (const workspace of event.removed) {
                 await this.stopLanguageServer(workspace.uri);
             }
@@ -392,6 +410,9 @@ function logStartup(languageServerType: LanguageServerType, resource: Uri): void
     switch (languageServerType) {
         case LanguageServerType.Jedi:
             outputLine = l10n.t('Starting Jedi language server for {0}.', basename);
+            break;
+        case LanguageServerType.ZubanLS:
+            outputLine = l10n.t('Starting Zuban language server for {0}.', basename);
             break;
         case LanguageServerType.Node:
             outputLine = LanguageService.startingPylance;
